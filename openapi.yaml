@@ -15,14 +15,14 @@ paths:
         - name: typId
           in: path
           required: true
-          description: Identitetens typ, motsvarar typId i Idtyp (t.ex. kortnummer)
+          description: Identitetens typ (t.ex. kortnummer)
           schema:
             type: string
             example: kortnummer
         - name: varde
           in: path
           required: true
-          description: Identitetens värde, motsvarar varde i Idtyp (t.ex. ett kortnummer)
+          description: Identitetens värde (t.ex. ett kortnummer)
           schema:
             type: string
             example: "123456789"
