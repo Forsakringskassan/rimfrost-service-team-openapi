@@ -5,24 +5,24 @@ info:
   description: API för att hämta team och teammedlemmar.
 
 paths:
-  /individ/{idTyp}/{idVarde}/team:
+  /individ/{typId}/{varde}/team:
     get:
       tags: [ TeamController ]
       operationId: getIndividTeam
       summary: Hämta team för en individ
-      description: Returnerar de team som individen, identifierad via angiven id-typ och id-värde, tillhör.
+      description: Returnerar de team som individen, identifierad via angiven typId och varde, tillhör.
       parameters:
-        - name: idTyp
+        - name: typId
           in: path
           required: true
-          description: Typ av identifierare som används för att identifiera individen
+          description: Identitetens typ (t.ex. kortnummer)
           schema:
             type: string
             example: kortnummer
-        - name: idVarde
+        - name: varde
           in: path
           required: true
-          description: Identifierarens värde, t.ex. ett kortnummer
+          description: Identitetens värde (t.ex. ett kortnummer)
           schema:
             type: string
             example: "123456789"
@@ -39,7 +39,7 @@ paths:
                     namn: "Team Stockholm Nord"
                     kontor: "Stockholm"
         '400':
-          description: Ogiltig idTyp eller idVarde
+          description: Ogiltig typId eller varde
         '404':
           description: Individen hittades inte
         '500':
