@@ -1,3 +1,20 @@
+## 0.2.0 (2026-12-10)
+
+### Features
+
+-  rename team path params to {typId}/{varde}, URL and wire format unchanged, only parameter names change (FKPOC-1610) ([dc4d0](https://github.com/Forsakringskassan/rimfrost-service-team-openapi/commit/dc4d0c01159a2e8) LisaWedin_Ductus)  
+
+### Bug Fixes
+
+-  åtgärda review-kommentarer (FKPOC-1610) ([04759](https://github.com/Forsakringskassan/rimfrost-service-team-openapi/commit/04759592e1dbb36) LisaWedin_Ductus)  
+-  **deps**  update jackson monorepo ([acbbc](https://github.com/Forsakringskassan/rimfrost-service-team-openapi/commit/acbbc7acfca3152) renovate[bot])  
+
+### Dependency updates
+
+- update forsakringskassan/.github digest to 1c8b290 ([5fe3e](https://github.com/Forsakringskassan/rimfrost-service-team-openapi/commit/5fe3efdc407b4d5) renovate[bot])  
+### Other changes
+
+
 ## 0.1.3 (2026-10-27)
 
 ### Bug Fixes
