@@ -1,6 +1,6 @@
 # Krav — rimfrost-service-team-openapi
 
-## FKPOC-1610 — Path-parametrar `{typId}/{varde}` (0.2.0)
+## FKPOC-1610 — Path-parametrar `{typId}/{varde}` (0.2.0) — ersatt av FKPOC-1627
 
 ### Bakgrund
 
