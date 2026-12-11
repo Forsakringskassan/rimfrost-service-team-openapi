@@ -5,41 +5,38 @@ info:
   description: API för att hämta team och teammedlemmar.
 
 paths:
-  /individ/{typId}/{varde}/team:
-    get:
+  /individ/team:
+    post:
       tags: [ TeamController ]
-      operationId: getIndividTeam
+      operationId: postIndividTeam
       summary: Hämta team för en individ
-      description: Returnerar de team som individen, identifierad via angiven typId och varde, tillhör.
-      parameters:
-        - name: typId
-          in: path
-          required: true
-          description: Identitetens typ (t.ex. kortnummer)
-          schema:
-            type: string
-            example: kortnummer
-        - name: varde
-          in: path
-          required: true
-          description: Identitetens värde (t.ex. ett kortnummer)
-          schema:
-            type: string
-            example: "123456789"
+      description: >-
+        Returnerar de team som individen tillhör. Individen anges som `Idtyp` i request-bodyn,
+        så att identiteten (t.ex. ett personnummer) inte syns i URL:er och åtkomstloggar.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostIndividTeamRequest'
+            example:
+              individ:
+                typId: "4c34906c-03d9-425f-9a1a-062ef6eb88c7"
+                varde: "123456789"
       responses:
         '200':
           description: Team hämtade
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/GetIndividTeamResponse'
+                $ref: '#/components/schemas/PostIndividTeamResponse'
               example:
                 team:
                   - id: 42
                     namn: "Team Stockholm Nord"
                     kontor: "Stockholm"
         '400':
-          description: Ogiltig typId eller varde
+          description: Saknad eller ogiltig individ
         '404':
           description: Individen hittades inte
         '500':
@@ -117,7 +114,17 @@ components:
       example:
         typId: "4c34906c-03d9-425f-9a1a-062ef6eb88c7"
         varde: "123456789"
-    GetIndividTeamResponse:
+    PostIndividTeamRequest:
+      type: object
+      description: Förfrågan om de team som en individ tillhör
+      properties:
+        individ:
+          allOf:
+            - $ref: '#/components/schemas/Idtyp'
+          description: Identiteten för den individ vars team söks
+      required:
+        - individ
+    PostIndividTeamResponse:
       type: object
       description: Svar innehållande lista av team som individen tillhör
       properties:
