@@ -1,3 +1,16 @@
+## 0.3.0 (2026-12-14)
+
+### Features
+
+-  replace GET /individ/{typId}/{varde}/team with POST /individ/team taking Idtyp in the body, so personal data no longer appears in URLs and access logs (breaking, FKPOC-1627) ([48ac6](https://github.com/Forsakringskassan/rimfrost-service-team-openapi/commit/48ac65a7bf8c8c7) LisaWedin_Ductus)  
+
+### Bug Fixes
+
+-  åtgärda review-kommentarer (FKPOC-1627) ([7507e](https://github.com/Forsakringskassan/rimfrost-service-team-openapi/commit/7507ec18d69e9a3) LisaWedin_Ductus)  
+
+### Other changes
+
+
 ## 0.2.0 (2026-12-10)
 
 ### Features
